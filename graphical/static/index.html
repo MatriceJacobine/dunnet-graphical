@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dunnet — Graphical Adventure</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game">
+  <div id="statusbar">
+    <span id="roomname">…</span>
+    <span id="sysmenu">
+      <button data-sys="score">Score</button>
+      <button data-sys="save">Save</button>
+      <button data-sys="restore">Restore</button>
+      <button data-sys="help">Help</button>
+      <button data-sys="verbose">Verbose</button>
+      <button data-sys="quit">Quit</button>
+    </span>
+    <span id="score">Score: 0</span>
+  </div>
+
+  <div id="stage">
+    <canvas id="scene" width="320" height="144"></canvas>
+    <div id="hotspots"></div>
+    <div id="msg"></div>
+    <div id="question" class="hidden">
+      <div id="qtext"></div>
+      <form id="qform"><span class="qprompt">answer&nbsp;</span><input
+        id="qinput" autocomplete="off" spellcheck="false"></form>
+    </div>
+    <div id="terminal" class="hidden">
+      <pre id="termtext"></pre>
+      <form id="termform">
+        <span id="termprompt"></span><input id="terminput"
+          autocomplete="off" spellcheck="false">
+      </form>
+    </div>
+    <div id="gameover" class="hidden">
+      <div id="gameover-text"></div>
+      <button id="restart">START A NEW GAME</button>
+    </div>
+  </div>
+
+  <div id="sentenceline"><form id="sentform"><input id="sentence"
+    autocomplete="off" spellcheck="false" placeholder="Walk to"></form></div>
+
+  <div id="controls">
+    <div id="verbs"></div>
+    <div id="compass">
+      <div id="compass-grid"></div>
+      <div id="updown"></div>
+    </div>
+    <div id="invpanel">
+      <div id="invlabel">Inventory</div>
+      <div id="inventory"></div>
+    </div>
+  </div>
+</div>
+<script src="sprites.js"></script>
+<script src="scenes.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
